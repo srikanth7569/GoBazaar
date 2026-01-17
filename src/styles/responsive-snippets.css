@@ -1,0 +1,478 @@
+/* ============================================
+   RESPONSIVE DESIGN - QUICK REFERENCE SNIPPETS
+   ============================================ */
+
+/* 
+   This file contains quick reference snippets of responsive techniques used
+   in the GoBazaar project. Use these patterns for future enhancements.
+*/
+
+/* ============================================
+   1. MOBILE-FIRST BREAKPOINTS
+   ============================================ */
+
+/* Base styles for mobile (320px+) */
+.element {
+    font-size: 14px;
+    padding: 10px;
+}
+
+/* Small phones (361px+) */
+@media (min-width: 361px) {
+    .element {
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+
+/* Tablets (481px+) */
+@media (min-width: 481px) {
+    .element {
+        font-size: 16px;
+        padding: 15px;
+    }
+}
+
+/* Medium desktop (769px+) */
+@media (min-width: 769px) {
+    .element {
+        font-size: 18px;
+        padding: 20px;
+    }
+}
+
+/* Large desktop (1025px+) */
+@media (min-width: 1025px) {
+    .element {
+        font-size: 20px;
+        padding: 25px;
+    }
+}
+
+/* ============================================
+   2. RESPONSIVE TYPOGRAPHY WITH CLAMP
+   ============================================ */
+
+/* Headings scale smoothly without breakpoints */
+h1 {
+    /* Minimum: 1.5rem, Preferred: 5% of viewport width, Maximum: 3.2rem */
+    font-size: clamp(1.5rem, 5vw, 3.2rem);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(1.3rem, 4vw, 2.5rem);
+}
+
+h3 {
+    font-size: clamp(1.1rem, 3vw, 2rem);
+}
+
+p {
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
+    line-height: 1.6;
+}
+
+/* ============================================
+   3. RESPONSIVE SPACING WITH CLAMP
+   ============================================ */
+
+.container {
+    /* Padding: minimum 10px, preferred 5vw, maximum 40px */
+    padding: clamp(10px, 5vw, 40px);
+    margin: clamp(20px, 10vw, 100px) auto;
+}
+
+/* ============================================
+   4. FLEXIBLE GRID LAYOUTS
+   ============================================ */
+
+/* Auto-fill grid - adds more columns on larger screens */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(250px, 100%), 1fr)
+    );
+    gap: clamp(12px, 2vw, 25px);
+}
+
+/* Auto-fit grid - stretches columns on larger screens */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+    gap: 20px;
+}
+
+/* ============================================
+   5. FLEXIBLE CONTAINERS
+   ============================================ */
+
+/* Container that respects safe area and never exceeds max-width */
+.main-container {
+    width: min(100% - clamp(20px, 5vw, 40px), 1200px);
+    margin-inline: auto;
+}
+
+/* Container with left and right margins */
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 min(20px, 5vw);
+}
+
+/* ============================================
+   6. RESPONSIVE IMAGES
+   ============================================ */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Responsive aspect ratio box */
+.image-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 66.66%; /* 3:2 aspect ratio */
+    overflow: hidden;
+}
+
+.image-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================================
+   7. TOUCH-FRIENDLY TARGETS
+   ============================================ */
+
+/* Ensure all interactive elements are at least 44x44px */
+button,
+a,
+input[type="checkbox"],
+input[type="radio"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mobile touch spacing */
+@media (max-width: 768px) {
+    button,
+    .btn {
+        padding: max(10px, 1.5rem);
+        margin: max(5px, 1rem);
+    }
+}
+
+/* ============================================
+   8. SAFE AREA SUPPORT (iPhone Notch)
+   ============================================ */
+
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================================
+   9. FLEXIBLE TYPOGRAPHY
+   ============================================ */
+
+body {
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: clamp(1.4, 2.5vw, 1.8);
+}
+
+.small-text {
+    font-size: clamp(11px, 1.5vw, 14px);
+}
+
+.large-text {
+    font-size: clamp(20px, 5vw, 32px);
+}
+
+/* ============================================
+   10. RESPONSIVE FLEXBOX
+   ============================================ */
+
+/* Flex container that wraps on small screens */
+.flex-responsive {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(8px, 2vw, 20px);
+}
+
+.flex-responsive > * {
+    flex: 1 1 clamp(150px, 50%, 250px);
+}
+
+/* ============================================
+   11. MEDIA QUERY PATTERNS
+   ============================================ */
+
+/* Mobile only */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+}
+
+/* Tablet and up */
+@media (min-width: 481px) {
+    .mobile-only {
+        display: none;
+    }
+}
+
+/* Desktop only */
+@media (min-width: 1025px) {
+    .mobile-tablet-only {
+        display: none;
+    }
+}
+
+/* Landscape */
+@media (orientation: landscape) {
+    .portrait-only {
+        display: none;
+    }
+}
+
+/* Portrait */
+@media (orientation: portrait) {
+    .landscape-only {
+        display: none;
+    }
+}
+
+/* ============================================
+   12. ACCESSIBILITY RESPONSIVE
+   ============================================ */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+    body {
+        font-weight: 600;
+        letter-spacing: 0.05em;
+    }
+
+    button,
+    input {
+        border-width: 2px;
+    }
+}
+
+/* Dark mode preference */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #1a1a1a;
+        color: #f0f0f0;
+    }
+
+    input {
+        background: #2a2a2a;
+        color: #f0f0f0;
+        border-color: #444;
+    }
+}
+
+/* ============================================
+   13. RESPONSIVE FORMS
+   ============================================ */
+
+/* Full-width on mobile, side-by-side on desktop */
+.form-group {
+    display: grid;
+    gap: clamp(8px, 2vw, 16px);
+}
+
+@media (min-width: 769px) {
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+
+/* ============================================
+   14. RESPONSIVE BUTTONS
+   ============================================ */
+
+.btn {
+    /* Responsive padding */
+    padding: clamp(8px, 2vw, 16px) clamp(12px, 3vw, 24px);
+    
+    /* Responsive font */
+    font-size: clamp(12px, 2vw, 16px);
+    
+    /* Responsive border radius */
+    border-radius: clamp(4px, 1vw, 8px);
+    
+    /* Touch-friendly minimum size */
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   15. RESPONSIVE GAPS
+   ============================================ */
+
+.grid {
+    display: grid;
+    gap: clamp(8px, 2vw, 24px);
+}
+
+.flex {
+    display: flex;
+    gap: clamp(8px, 3vw, 20px);
+}
+
+/* ============================================
+   16. PRINT STYLES (Responsive Printing)
+   ============================================ */
+
+@media print {
+    /* Hide navigation and UI on print */
+    nav,
+    footer,
+    button,
+    .no-print {
+        display: none;
+    }
+
+    /* Optimize for print */
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: white;
+    }
+
+    /* Prevent page breaks inside cards */
+    .card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Make links visible in print */
+    a[href]::after {
+        content: " (" attr(href) ")";
+    }
+}
+
+/* ============================================
+   17. ADVANCED: CONTAINER QUERIES (Future)
+   ============================================ */
+
+@supports (container-type: inline-size) {
+    .component-container {
+        container-type: inline-size;
+    }
+
+    @container (min-width: 300px) {
+        .card {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @container (min-width: 500px) {
+        .card {
+            grid-template-columns: auto 1fr;
+        }
+    }
+}
+
+/* ============================================
+   18. UTILITIES: SHOW/HIDE BY SCREEN SIZE
+   ============================================ */
+
+.show-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .show-mobile {
+        display: block;
+    }
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .show-tablet {
+        display: block;
+    }
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    .show-desktop {
+        display: block;
+    }
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   USAGE EXAMPLES IN YOUR PROJECT
+   ============================================ */
+
+/*
+   1. Product Grid (main.css):
+      - Uses auto-fill with minmax()
+      - Responsive gap with clamp
+      - 2 columns on mobile, 4+ on desktop
+
+   2. Typography (Login.css, Profile.css):
+      - Uses clamp() for smooth scaling
+      - Form inputs responsive
+      - Touch targets 44px minimum
+
+   3. Navigation (Navigation.css):
+      - Flex layout for responsiveness
+      - Mobile menu stacking
+      - Sticky positioning
+
+   4. Modals (All components):
+      - 100% width on mobile
+      - Max-width on desktop
+      - Responsive padding
+
+   5. Footer:
+      - 1 column on mobile
+      - 3 columns on desktop
+      - Responsive spacing
+*/
+
+/* ============================================
+   END OF QUICK REFERENCE
+   ============================================ */

@@ -1,0 +1,353 @@
+/* ============================================
+   ADVANCED RESPONSIVE UTILITIES & ENHANCEMENTS
+   ============================================ */
+
+/* ============================================
+   TOUCH-FRIENDLY INTERACTIONS
+   ============================================ */
+
+/* Increase touch target size for mobile */
+@media (max-width: 768px) {
+    button,
+    a[role="button"],
+    .btn-cancel,
+    .btn-add-to-cart,
+    .filter-btn,
+    .add-to-cart-btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        min-width: 24px;
+        min-height: 24px;
+    }
+}
+
+/* ============================================
+   SAFE AREA SUPPORT (iPhone notch/Dynamic Island)
+   ============================================ */
+
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .navbar {
+        padding-left: max(0, env(safe-area-inset-left));
+        padding-right: max(0, env(safe-area-inset-right));
+    }
+}
+
+/* ============================================
+   REDUCED MOTION SUPPORT
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   HIGH CONTRAST MODE
+   ============================================ */
+
+@media (prefers-contrast: more) {
+    button,
+    input,
+    textarea,
+    select {
+        border-width: 2px;
+    }
+
+    .nav-link {
+        font-weight: 700;
+    }
+}
+
+/* ============================================
+   DARK MODE ENHANCEMENTS
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        background-color: #1a1a1a;
+        color: #f0f0f0;
+        border-color: #444;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+        border-color: #646cff;
+        box-shadow: 0 0 8px rgba(100, 108, 255, 0.3);
+    }
+}
+
+/* ============================================
+   LANDSCAPE ORIENTATION FIXES
+   ============================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .navbar {
+        padding: 0.4rem 0;
+    }
+
+    .hero {
+        padding: 15px 20px;
+        min-height: auto;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+}
+
+/* ============================================
+   FLEXIBLE SPACING WITH CSS CLAMP
+   ============================================ */
+
+/* Use clamp for responsive sizing without media queries */
+.hero-content h2 {
+    font-size: clamp(1.5rem, 5vw, 3.2rem);
+}
+
+.hero-content p {
+    font-size: clamp(0.875rem, 2vw, 1.25rem);
+}
+
+.product-name {
+    font-size: clamp(0.75rem, 2vw, 1.125rem);
+}
+
+.product-price {
+    font-size: clamp(0.875rem, 2.5vw, 1.375rem);
+}
+
+/* ============================================
+   CONTAINER QUERIES (Future support)
+   ============================================ */
+
+@supports (container-type: inline-size) {
+    .products-grid {
+        container-type: inline-size;
+    }
+
+    @container (min-width: 400px) {
+        .product-card {
+            display: block;
+        }
+    }
+}
+
+/* ============================================
+   VIEWPORT-SPECIFIC OPTIMIZATIONS
+   ============================================ */
+
+/* Ultra-wide screens (2560px+) */
+@media (min-width: 2560px) {
+    .container,
+    .nav-container {
+        max-width: 2000px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .hero-content h2 {
+        font-size: 56px;
+    }
+
+    .hero {
+        padding: 120px 40px;
+    }
+}
+
+/* Print styles for responsive printing */
+@media print {
+    .navbar,
+    .filter-navbar,
+    .footer,
+    .modal,
+    button,
+    .logout-btn,
+    .logout-section {
+        display: none;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: white;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}
+
+/* ============================================
+   SCROLL BEHAVIOR OPTIMIZATION
+   ============================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* ============================================
+   INPUT & FORM RESPONSIVE ENHANCEMENTS
+   ============================================ */
+
+@media (max-width: 480px) {
+    input[type="range"] {
+        width: 100% !important;
+        max-width: 150px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin-bottom: 0.5rem !important;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100% !important;
+    }
+}
+
+/* ============================================
+   GRID & FLEXBOX RESPONSIVE FALLBACKS
+   ============================================ */
+
+@supports not (display: grid) {
+    .products-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .product-card {
+        flex: 0 1 calc(50% - 8px);
+        margin-bottom: 16px;
+    }
+}
+
+/* ============================================
+   VISIBILITY UTILITIES FOR RESPONSIVE DESIGN
+   ============================================ */
+
+/* Show/hide based on screen size */
+.show-mobile {
+    display: none;
+}
+
+.show-tablet {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .show-mobile {
+        display: block;
+    }
+
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+    .show-tablet {
+        display: block;
+    }
+
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   RESPONSIVE IMAGE OPTIMIZATION
+   ============================================ */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.product-image img,
+.modal-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================================
+   SCROLL LOCK FOR MODALS
+   ============================================ */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    body.modal-open {
+        position: fixed;
+        width: 100%;
+    }
+}
+
+/* ============================================
+   FOCUS VISIBLE FOR ACCESSIBILITY
+   ============================================ */
+
+:focus-visible {
+    outline: 3px solid #646cff;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    :focus-visible {
+        outline-width: 4px;
+    }
+}
